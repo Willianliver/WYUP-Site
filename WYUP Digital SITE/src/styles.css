@@ -1,0 +1,138 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@300;400&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-text-dim: var(--text-dim);
+  --color-text-mono: var(--text-mono);
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+:root {
+  --radius: 4px;
+  --background: #080C12;
+  --surface-2: #0E1420;
+  --surface-3: #0A0F18;
+  --foreground: #E8EDF5;
+  --text-dim: rgba(255,255,255,0.4);
+  --text-mono: rgba(255,255,255,0.35);
+  --card: #0E1420;
+  --card-foreground: #E8EDF5;
+  --popover: #0E1420;
+  --popover-foreground: #E8EDF5;
+  --primary: #4DFFC3;
+  --primary-foreground: #080C12;
+  --secondary: #0E1420;
+  --secondary-foreground: #E8EDF5;
+  --muted: #0E1420;
+  --muted-foreground: rgba(255,255,255,0.4);
+  --accent: #4DFFC3;
+  --accent-foreground: #080C12;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #E8EDF5;
+  --border: rgba(255,255,255,0.07);
+  --input: rgba(255,255,255,0.07);
+  --ring: #4DFFC3;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Syne', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Syne', sans-serif; }
+  .font-mono { font-family: 'DM Mono', monospace; }
+
+  .hero-stagger > * {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: hero-in 0.7s ease-out forwards;
+  }
+  .hero-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-stagger > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-stagger > *:nth-child(3) { animation-delay: 0.35s; }
+  .hero-stagger > *:nth-child(4) { animation-delay: 0.5s; }
+  .hero-stagger > *:nth-child(5) { animation-delay: 0.65s; }
+
+  @keyframes hero-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(circle, #4DFFC3 1px, transparent 1.5px);
+    background-size: 14px 14px;
+    opacity: 0.06;
+  }
+
+  .whatsapp-pulse {
+    animation: wa-pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes wa-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+
+  .service-card {
+    transition: border-color 0.3s ease;
+  }
+  .service-card:hover {
+    border-color: rgba(77,255,195,0.25) !important;
+  }
+}
